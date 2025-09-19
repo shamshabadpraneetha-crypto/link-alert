@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Link Safety Checker</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fa;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      width: 400px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 1rem;
+    }
+
+    input[type="text"] {
+      width: 90%;
+      padding: 10px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      font-size: 14px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      background: #0077ff;
+      color: white;
+      font-size: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #005ad1;
+    }
+
+    .result {
+      margin-top: 1rem;
+      font-size: 16px;
+      font-weight: bold;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .safe {
+      color: #0a8a0a;
+      background: #d7f9d7;
+    }
+
+    .suspicious {
+      color: #b38a00;
+      background: #fff3cd;
+    }
+
+    .dangerous {
+      color: #a10000;
+      background: #f8d7da;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🔒 AI Link Safety Checker</h1>
+    <p>Paste a link to check if it's safe</p>
+    <input type="text" id="urlInput" placeholder="Enter URL here">
+    <br>
+    <button onclick="checkLink()">Check</button>
+    <div id="result" class="result"></div>
+  </div>
+
+  <script>
+    function checkLink() {
+      let url = document.getElementById("urlInput").value.trim();
+      let resultBox = document.getElementById("result");
+
+      if (!url) {
+        resultBox.textContent = "⚠ Please enter a URL!";
+        resultBox.className = "result suspicious";
+        return;
+      }
+
+      // Basic rule-based AI (dummy check for demo)
+      if (url.includes("free") || url.includes("win") || url.includes("virus") || url.includes("@")) {
+        resultBox.textContent = "❌ Dangerous Link! (Possible malware/phishing)";
+        resultBox.className = "result dangerous";
+      } else if (url.length > 80 || url.includes("?")) {
+        resultBox.textContent = "⚠ Suspicious Link! (Be careful)";
+        resultBox.className = "result suspicious";
+      } else {
+        resultBox.textContent = "✅ Safe Link (No issues found)";
+        resultBox.className = "result safe";
+      }
+    }
+  </script>
+</body>
+</html>
+
